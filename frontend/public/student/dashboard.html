@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - CEC Attendance</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <style>
+        /* Specific Student Portal Adjustments */
+        .circular-progress {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(var(--success) 83%, var(--border) 0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .circular-progress::before {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background-color: var(--bg-card);
+            border-radius: 50%;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-value {
+            position: relative;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .alert-banner {
+            background-color: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class='bx bxs-school'></i> CEC Student</h2>
+        </div>
+        <nav class="nav-links">
+            <a href="dashboard.html" class="nav-item active"><i class='bx bxs-dashboard'></i> My Attendance</a>
+            <a href="#" class="nav-item"><i class='bx bx-history'></i> History</a>
+            <a href="#" class="nav-item"><i class='bx bx-calendar'></i> Timetable</a>
+            <a href="#" class="nav-item" style="margin-top: auto;"><i class='bx bx-user'></i> Profile Settings</a>
+            <a href="../index.html" class="nav-item text-muted" style="font-size: 0.8rem;"><i class='bx bx-log-out'></i>
+                Switch to Teacher</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOP HEADER -->
+        <header class="top-header">
+            <div class="flex align-center gap-2">
+                <h1 class="page-title">Welcome back, Anil! 👋</h1>
+            </div>
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class='bx bx-bell'></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="profile-menu">
+                    <div class="avatar" style="background-color: var(--primary); color: white;">AY</div>
+                    <div class="profile-info">
+                        <h4>Anil Yaragatti</h4>
+                        <p>2CE23CS001</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="content-area">
+
+            <!-- Alert Banner (Visible if any subject < 75%) -->
+            <div class="alert-banner">
+                <i class='bx bxs-error-circle' style="font-size: 1.5rem;"></i>
+                <div>
+                    <strong>Attendance Warning!</strong>
+                    <p style="font-size: 0.875rem; margin-top: 0.25rem;">Your attendance in <strong>Operating
+                            Systems</strong> has dropped to 65%. Please ensure you meet the 75% criteria before the
+                        semester ends.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Main Overview Column -->
+                <div>
+                    <div class="card" style="text-align: center; padding: 3rem 1.5rem;">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--secondary);">Overall Attendance</h3>
+                        <div class="circular-progress">
+                            <span class="progress-value">83<span style="font-size: 1.5rem;">%</span></span>
+                        </div>
+                        <p class="text-muted mt-4">You have attended <strong>105 out of 126</strong> total classes.</p>
+                        <span class="badge success mt-4" style="font-size: 1rem; padding: 0.5rem 1rem;">Status:
+                            Safe</span>
+                    </div>
+
+                    <!-- Recent Leaves -->
+                    <div class="card mt-4">
+                        <div class="card-header">
+                            <h3>Recent Absences</h3>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>14 Mar, 2026</strong></td>
+                                        <td>Operating Systems</td>
+                                        <td class="text-right"><span class="badge danger">Absent</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>10 Mar, 2026</strong></td>
+                                        <td>Data Structures</td>
+                                        <td class="text-right"><span class="badge danger">Absent</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>02 Mar, 2026</strong></td>
+                                        <td>Operating Systems</td>
+                                        <td class="text-right"><span class="badge danger">Absent</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subject Breakdown Column -->
+                <div>
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h3>Subject Breakdown</h3>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <!-- Subject 1 -->
+                            <div>
+                                <div class="flex justify-between" style="font-size: 0.875rem; margin-bottom: 0.25rem;">
+                                    <strong>Data Structures (CS401)</strong>
+                                    <strong style="color: var(--success);">92%</strong>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar success" style="width: 92%;"></div>
+                                </div>
+                                <span class="text-muted" style="font-size: 0.75rem;">Attended: 23/25</span>
+                            </div>
+
+                            <!-- Subject 2 -->
+                            <div
+                                style="padding: 1rem; background-color: var(--danger-bg); border-radius: var(--radius-md); border: 1px solid rgba(239,68,68,0.2);">
+                                <div class="flex justify-between" style="font-size: 0.875rem; margin-bottom: 0.25rem;">
+                                    <strong style="color: var(--danger);"><i class='bx bx-error-alt'></i> Operating
+                                        Systems (CS402)</strong>
+                                    <strong style="color: var(--danger);">65%</strong>
+                                </div>
+                                <div class="progress-container" style="background-color: white;">
+                                    <div class="progress-bar danger" style="width: 65%;"></div>
+                                </div>
+                                <span class="text-muted" style="font-size: 0.75rem;">Attended: 17/26 (Critical)</span>
+                            </div>
+
+                            <!-- Subject 3 -->
+                            <div>
+                                <div class="flex justify-between" style="font-size: 0.875rem; margin-bottom: 0.25rem;">
+                                    <strong>Computer Networks (CS403)</strong>
+                                    <strong style="color: var(--success);">85%</strong>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar success" style="width: 85%;"></div>
+                                </div>
+                                <span class="text-muted" style="font-size: 0.75rem;">Attended: 24/28</span>
+                            </div>
+
+                            <!-- Subject 4 -->
+                            <div>
+                                <div class="flex justify-between" style="font-size: 0.875rem; margin-bottom: 0.25rem;">
+                                    <strong>Software Eng. (CS404)</strong>
+                                    <strong style="color: var(--success);">100%</strong>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar success" style="width: 100%;"></div>
+                                </div>
+                                <span class="text-muted" style="font-size: 0.75rem;">Attended: 20/20</span>
+                            </div>
+
+                            <!-- Subject 5 -->
+                            <div>
+                                <div class="flex justify-between" style="font-size: 0.875rem; margin-bottom: 0.25rem;">
+                                    <strong>Maths IV (MA401)</strong>
+                                    <strong style="color: var(--success);">90%</strong>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar success" style="width: 90%;"></div>
+                                </div>
+                                <span class="text-muted" style="font-size: 0.75rem;">Attended: 38/42</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+
+</html>

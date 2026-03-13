@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Below 75% - CEC Attendance</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class='bx bxs-school'></i> CEC Auth</h2>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-item"><i class='bx bxs-dashboard'></i> Dashboard</a>
+            <a href="mark-attendance.html" class="nav-item"><i class='bx bxs-edit'></i> Mark Attendance</a>
+            <a href="absentees.html" class="nav-item"><i class='bx bx-user-x'></i> Absentees</a>
+            <a href="below-75.html" class="nav-item active"><i class='bx bx-error-circle'></i> Below 75%</a>
+            <a href="student-lookup.html" class="nav-item"><i class='bx bx-search-alt'></i> Student Lookup</a>
+            <a href="#" class="nav-item" style="margin-top: auto;"><i class='bx bx-cog'></i> Settings</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOP HEADER -->
+        <header class="top-header">
+            <h1 class="page-title">Critical Attendance (Below 75%)</h1>
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class='bx bx-bell'></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="profile-menu">
+                    <div class="avatar">R</div>
+                    <div class="profile-info">
+                        <h4>Ravi Kumar</h4>
+                        <p>HOD - CSE Dept</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="content-area">
+
+            <div class="card">
+                <div class="card-header">
+                    <p class="text-muted">Displaying students falling below the mandatory 75% attendance threshold.</p>
+                    <button class="btn btn-primary"><i class='bx bx-envelope'></i> Send Mass Warning</button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Student Details</th>
+                                <th style="width: 250px;">Overall Attendance</th>
+                                <th>Status</th>
+                                <th class="text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span style="font-weight: 600; color: var(--secondary);">03</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar"
+                                            style="background-color: var(--danger-bg); color: var(--danger);">AS</div>
+                                        <div class="user-details">
+                                            <strong>Ajay Sharma</strong>
+                                            <span>4th Sem - A</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="flex justify-between"
+                                        style="font-size: 0.875rem; margin-bottom: 0.25rem;">
+                                        <strong style="color: var(--danger);">58.4%</strong>
+                                        <span class="text-muted">28/48 Classes</span>
+                                    </div>
+                                    <div class="progress-container">
+                                        <div class="progress-bar danger" style="width: 58.4%;"></div>
+                                    </div>
+                                </td>
+                                <td><span class="badge danger">Critical</span></td>
+                                <td class="text-right">
+                                    <a href="student-lookup.html" class="btn"
+                                        style="color: var(--primary); padding: 0.25rem 0.5rem;">View Profile</a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td><span style="font-weight: 600; color: var(--secondary);">24</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar"
+                                            style="background-color: var(--warning-bg); color: var(--warning);">PR</div>
+                                        <div class="user-details">
+                                            <strong>Priya Raj</strong>
+                                            <span>4th Sem - A</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="flex justify-between"
+                                        style="font-size: 0.875rem; margin-bottom: 0.25rem;">
+                                        <strong style="color: var(--warning);">71.2%</strong>
+                                        <span class="text-muted">34/48 Classes</span>
+                                    </div>
+                                    <div class="progress-container">
+                                        <div class="progress-bar warning" style="width: 71.2%;"></div>
+                                    </div>
+                                </td>
+                                <td><span class="badge warning">Warning</span></td>
+                                <td class="text-right">
+                                    <a href="student-lookup.html" class="btn"
+                                        style="color: var(--primary); padding: 0.25rem 0.5rem;">View Profile</a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td><span style="font-weight: 600; color: var(--secondary);">18</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar"
+                                            style="background-color: var(--warning-bg); color: var(--warning);">VK</div>
+                                        <div class="user-details">
+                                            <strong>Varun Kumar</strong>
+                                            <span>4th Sem - B</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="flex justify-between"
+                                        style="font-size: 0.875rem; margin-bottom: 0.25rem;">
+                                        <strong style="color: var(--warning);">74.8%</strong>
+                                        <span class="text-muted">36/48 Classes</span>
+                                    </div>
+                                    <div class="progress-container">
+                                        <div class="progress-bar warning" style="width: 74.8%;"></div>
+                                    </div>
+                                </td>
+                                <td><span class="badge warning">Warning</span></td>
+                                <td class="text-right">
+                                    <a href="student-lookup.html" class="btn"
+                                        style="color: var(--primary); padding: 0.25rem 0.5rem;">View Profile</a>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

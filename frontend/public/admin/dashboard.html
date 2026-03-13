@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CEC System</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <style>
+        /* Admin Theme Overrides */
+        :root {
+            --sidebar-bg: #0f172a;
+            /* Dark Navy for Sidebar */
+            --sidebar-text: #94a3b8;
+            --sidebar-hover: #1e293b;
+            --sidebar-active: #3b82f6;
+        }
+
+        .sidebar {
+            background-color: var(--sidebar-bg);
+            border-right: none;
+        }
+
+        .sidebar-header h2 {
+            color: white;
+        }
+
+        .nav-item {
+            color: var(--sidebar-text);
+        }
+
+        .nav-item:hover {
+            background-color: var(--sidebar-hover);
+            color: white;
+        }
+
+        .nav-item.active {
+            background-color: var(--sidebar-active);
+            color: white;
+            box-shadow: none;
+        }
+
+        .stat-card.admin-card {
+            background: linear-gradient(135deg, white, #f8fafc);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ADMIN SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header" style="border-bottom: 1px solid #1e293b;">
+            <h2><i class='bx bx-shield-quarter'></i> System Admin</h2>
+        </div>
+        <nav class="nav-links">
+            <a href="dashboard.html" class="nav-item active"><i class='bx bxs-dashboard'></i> Overview</a>
+            <a href="#" class="nav-item"><i class='bx bxs-user-detail'></i> Manage Students</a>
+            <a href="#" class="nav-item"><i class='bx bxs-graduation'></i> Manage Faculty</a>
+            <a href="#" class="nav-item"><i class='bx bx-book-bookmark'></i> Departments & Courses</a>
+            <a href="#" class="nav-item"><i class='bx bx-data'></i> Database Backups</a>
+            <a href="#" class="nav-item" style="margin-top: auto;"><i class='bx bx-cog'></i> System Settings</a>
+            <a href="../index.html" class="nav-item" style="font-size: 0.8rem;"><i class='bx bx-log-out'></i> Back to
+                Teacher View</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOP HEADER -->
+        <header class="top-header">
+            <h1 class="page-title">System Overview</h1>
+            <div class="header-actions">
+                <div class="search-wrapper">
+                    <i class='bx bx-search'></i>
+                    <input type="text" class="form-control" placeholder="Search system logs or users...">
+                </div>
+                <button class="notification-btn">
+                    <i class='bx bx-bell'></i>
+                </button>
+                <div class="profile-menu">
+                    <div class="avatar" style="background-color: var(--sidebar-bg); color: white;"><i
+                            class='bx bx-shield'></i></div>
+                    <div class="profile-info">
+                        <h4>Super Admin</h4>
+                        <p>System Controller</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="content-area">
+
+            <!-- SYSTEM STATS CARDS -->
+            <div class="stats-grid">
+                <div class="stat-card admin-card">
+                    <div class="stat-icon" style="background-color: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                        <i class='bx bxs-user-account'></i>
+                    </div>
+                    <div class="stat-details">
+                        <p>Total Registered Students</p>
+                        <h3>1,248</h3>
+                    </div>
+                </div>
+                <div class="stat-card admin-card">
+                    <div class="stat-icon" style="background-color: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                        <i class='bx bxs-briefcase'></i>
+                    </div>
+                    <div class="stat-details">
+                        <p>Total Faculty Members</p>
+                        <h3>84</h3>
+                    </div>
+                </div>
+                <div class="stat-card admin-card">
+                    <div class="stat-icon green">
+                        <i class='bx bx-server'></i>
+                    </div>
+                    <div class="stat-details">
+                        <p>System Uptime</p>
+                        <h3>99.9%</h3>
+                    </div>
+                </div>
+                <div class="stat-card admin-card">
+                    <div class="stat-icon" style="background-color: var(--bg-main); color: var(--text-main);">
+                        <i class='bx bx-data'></i>
+                    </div>
+                    <div class="stat-details">
+                        <p>Total Attendance Records</p>
+                        <h3>45,210</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- System Health & Logs -->
+                <div>
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h3>Quick Actions</h3>
+                        </div>
+                        <div class="flex gap-2 mb-4" style="flex-wrap: wrap;">
+                            <button class="btn btn-primary"><i class='bx bx-plus'></i> Add New Faculty</button>
+                            <button class="btn btn-primary"><i class='bx bx-plus'></i> Batch Import Students
+                                (CSV)</button>
+                            <button class="btn" style="border: 1px solid var(--border);"><i class='bx bx-calendar'></i>
+                                Configure Semesters</button>
+                            <button class="btn"
+                                style="border: 1px solid var(--border); background-color: var(--danger-bg); color: var(--danger);"><i
+                                    class='bx bx-reset'></i> Reset Academic Year</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Recent System Activity Logs</h3>
+                            <button class="btn" style="font-size: 0.75rem;"><i class='bx bx-refresh'></i>
+                                Refresh</button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>User/Actor</th>
+                                        <th>Action Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-muted" style="font-size: 0.8rem;">Today 10:45 AM</td>
+                                        <td><strong>Ravi Kumar</strong> (HOD)</td>
+                                        <td>Marked attendance for CS401 (4th Sem A) - 45 records saved.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted" style="font-size: 0.8rem;">Today 09:12 AM</td>
+                                        <td><strong>System Auto</strong></td>
+                                        <td>Database daily backup completed successfully.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted" style="font-size: 0.8rem;">Yesterday 16:30 PM</td>
+                                        <td><strong>Admin</strong></td>
+                                        <td>Added 5 new student profiles to Mechanical Dept.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted" style="font-size: 0.8rem;">Yesterday 14:05 PM</td>
+                                        <td><strong>Meena Sharma</strong> (Faculty)</td>
+                                        <td>Updated attendance record for Roll No 12 (CS402).</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database/Storage Health -->
+                <div>
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h3>Storage & Health</h3>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <!-- Storage -->
+                            <div>
+                                <div class="flex justify-between" style="font-size: 0.875rem; margin-bottom: 0.25rem;">
+                                    <strong>Database Storage Allocation</strong>
+                                    <strong style="color: var(--secondary);">42%</strong>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar"
+                                        style="width: 42%; background-color: var(--sidebar-active);"></div>
+                                </div>
+                                <span class="text-muted" style="font-size: 0.75rem;">2.1 GB used of 5.0 GB limit</span>
+                            </div>
+
+                            <!-- API Usage -->
+                            <div>
+                                <div class="flex justify-between" style="font-size: 0.875rem; margin-bottom: 0.25rem;">
+                                    <strong>Monthly API Requests (Twilio/WhatsApp)</strong>
+                                    <strong style="color: var(--warning);">85%</strong>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar warning" style="width: 85%;"></div>
+                                </div>
+                                <span class="text-muted" style="font-size: 0.75rem;">8,500/10,000 requests limit</span>
+                            </div>
+
+                            <hr style="border-top: 1px solid var(--border); margin: 1rem 0;">
+
+                            <h4 style="font-size: 0.875rem; color: var(--text-main); margin-bottom: 0.5rem;">Security
+                                Alerts</h4>
+                            <div class="alert-banner"
+                                style="background-color: var(--success-bg); color: var(--success); border: 1px solid rgba(16,185,129,0.2); padding: 1rem; border-radius: var(--radius-md); display: flex; align-items:flex-start; gap: 0.5rem;">
+                                <i class='bx bxs-check-shield' style="font-size: 1.25rem; margin-top: 0.1rem;"></i>
+                                <span style="font-size: 0.875rem;">No unexpected login attempts detected in the last 24
+                                    hours. System is secure.</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CEC Attendance</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class='bx bxs-school'></i> CEC Auth</h2>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-item"><i class='bx bxs-dashboard'></i> Dashboard</a>
+            <a href="mark-attendance.html" class="nav-item"><i class='bx bxs-edit'></i> Mark Attendance</a>
+            <a href="absentees.html" class="nav-item"><i class='bx bx-user-x'></i> Absentees</a>
+            <a href="below-75.html" class="nav-item"><i class='bx bx-error-circle'></i> Below 75%</a>
+            <a href="student-lookup.html" class="nav-item"><i class='bx bx-search-alt'></i> Student Lookup</a>
+            <a href="#" class="nav-item" style="margin-top: auto;"><i class='bx bx-cog'></i> Settings</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOP HEADER -->
+        <header class="top-header">
+            <h1 class="page-title">Dashboard Overview</h1>
+            <div class="header-actions">
+                <div class="search-wrapper">
+                    <i class='bx bx-search'></i>
+                    <input type="text" class="form-control" placeholder="Search students...">
+                </div>
+                <button class="notification-btn">
+                    <i class='bx bx-bell'></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="profile-menu">
+                    <div class="avatar">R</div>
+                    <div class="profile-info">
+                        <h4>Ravi Kumar</h4>
+                        <p>HOD - CSE Dept</p>
+                    </div>
+                    <i class='bx bx-chevron-down text-muted'></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="content-area">
+
+            <!-- STATS CARDS -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class='bx bxs-group'></i>
+                    </div>
+                    <div class="stat-details">
+                        <p>Total Students</p>
+                        <h3>240</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class='bx bx-user-x'></i>
+                    </div>
+                    <div class="stat-details">
+                        <p>Today's Absentees</p>
+                        <h3>18</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow">
+                        <i class='bx bx-error-alt'></i>
+                    </div>
+                    <div class="stat-details">
+                        <p>Below 75%</p>
+                        <h3>12</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class='bx bx-check-double'></i>
+                    </div>
+                    <div class="stat-details">
+                        <p>Classes Taken (Week)</p>
+                        <h3>24</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN GRID -->
+            <div class="dashboard-grid">
+                <!-- CHARTS Column -->
+                <div class="charts-col">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Weekly Attendance %</h3>
+                            <select class="form-control"
+                                style="width: auto; padding: 0.25rem 0.5rem; font-size: 0.75rem;">
+                                <option>CSE - 4th Sem</option>
+                            </select>
+                        </div>
+                        <div style="height: 250px;">
+                            <canvas id="weeklyAttendanceChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Class Average Trend</h3>
+                        </div>
+                        <div style="height: 250px;">
+                            <canvas id="attendanceTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT Column -->
+                <div class="list-col">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Quick Action</h3>
+                        </div>
+                        <a href="mark-attendance.html" class="btn btn-primary w-100 mb-4"
+                            style="height: 50px; font-size: 1rem;">
+                            <i class='bx bxs-edit'></i> Mark Today's Attendance
+                        </a>
+
+                        <h3 class="mt-4 mb-4" style="font-size: 1rem; color: var(--secondary);">Recent Absentees (Today)
+                        </h3>
+                        <div class="table-container">
+                            <table style="font-size: 0.875rem;">
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="user-info">
+                                                <div class="user-avatar"
+                                                    style="width:28px; height:28px; font-size:0.7rem;">AY</div>
+                                                <div class="user-details">
+                                                    <strong>Anil Yaragatti</strong>
+                                                    <span>Roll: 1</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-right">
+                                            <span class="badge danger">Absent</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="user-info">
+                                                <div class="user-avatar"
+                                                    style="width:28px; height:28px; font-size:0.7rem;">RK</div>
+                                                <div class="user-details">
+                                                    <strong>Rahul Kumar</strong>
+                                                    <span>Roll: 2</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-right">
+                                            <span class="badge danger">Absent</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="user-info">
+                                                <div class="user-avatar"
+                                                    style="width:28px; height:28px; font-size:0.7rem;">AS</div>
+                                                <div class="user-details">
+                                                    <strong>Ajay Sharma</strong>
+                                                    <span>Roll: 3</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-right">
+                                            <span class="badge danger">Absent</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <a href="absentees.html" class="btn w-100 mt-4"
+                            style="border: 1px solid var(--border); color: var(--secondary);">
+                            View All Absentees
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absentees - CEC Attendance</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class='bx bxs-school'></i> CEC Auth</h2>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-item"><i class='bx bxs-dashboard'></i> Dashboard</a>
+            <a href="mark-attendance.html" class="nav-item"><i class='bx bxs-edit'></i> Mark Attendance</a>
+            <a href="absentees.html" class="nav-item active"><i class='bx bx-user-x'></i> Absentees</a>
+            <a href="below-75.html" class="nav-item"><i class='bx bx-error-circle'></i> Below 75%</a>
+            <a href="student-lookup.html" class="nav-item"><i class='bx bx-search-alt'></i> Student Lookup</a>
+            <a href="#" class="nav-item" style="margin-top: auto;"><i class='bx bx-cog'></i> Settings</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOP HEADER -->
+        <header class="top-header">
+            <h1 class="page-title">Today's Absentees</h1>
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class='bx bx-bell'></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="profile-menu">
+                    <div class="avatar">R</div>
+                    <div class="profile-info">
+                        <h4>Ravi Kumar</h4>
+                        <p>HOD - CSE Dept</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="content-area">
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="search-wrapper">
+                        <i class='bx bx-search'></i>
+                        <input type="text" class="form-control" placeholder="Search by name or roll no...">
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="btn" style="border: 1px solid var(--border);"><i class='bx bx-export'></i>
+                            Export</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Student Details</th>
+                                <th>Subject Missing</th>
+                                <th>Date</th>
+                                <th class="text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span style="font-weight: 600; color: var(--secondary);">03</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar"
+                                            style="background-color: var(--danger-bg); color: var(--danger);">AS</div>
+                                        <div class="user-details">
+                                            <strong>Ajay Sharma</strong>
+                                            <span>4th Sem - A</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Data Structures</td>
+                                <td>14 Mar, 2026</td>
+                                <td class="text-right">
+                                    <button class="btn" style="color: var(--primary); padding: 0.25rem 0.5rem;"><i
+                                            class='bx bx-envelope'></i> Notify</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span style="font-weight: 600; color: var(--secondary);">12</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar"
+                                            style="background-color: var(--danger-bg); color: var(--danger);">NK</div>
+                                        <div class="user-details">
+                                            <strong>Nitin Kumar</strong>
+                                            <span>4th Sem - B</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Operating Systems</td>
+                                <td>14 Mar, 2026</td>
+                                <td class="text-right">
+                                    <button class="btn" style="color: var(--primary); padding: 0.25rem 0.5rem;"><i
+                                            class='bx bx-envelope'></i> Notify</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span style="font-weight: 600; color: var(--secondary);">45</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar"
+                                            style="background-color: var(--danger-bg); color: var(--danger);">SM</div>
+                                        <div class="user-details">
+                                            <strong>Sneha Menan</strong>
+                                            <span>6th Sem - A</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Computer Networks</td>
+                                <td>14 Mar, 2026</td>
+                                <td class="text-right">
+                                    <button class="btn" style="color: var(--primary); padding: 0.25rem 0.5rem;"><i
+                                            class='bx bx-envelope'></i> Notify</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

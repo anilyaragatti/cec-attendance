@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance - CEC Attendance</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class='bx bxs-school'></i> CEC Auth</h2>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-item"><i class='bx bxs-dashboard'></i> Dashboard</a>
+            <a href="mark-attendance.html" class="nav-item active"><i class='bx bxs-edit'></i> Mark Attendance</a>
+            <a href="absentees.html" class="nav-item"><i class='bx bx-user-x'></i> Absentees</a>
+            <a href="below-75.html" class="nav-item"><i class='bx bx-error-circle'></i> Below 75%</a>
+            <a href="student-lookup.html" class="nav-item"><i class='bx bx-search-alt'></i> Student Lookup</a>
+            <a href="#" class="nav-item" style="margin-top: auto;"><i class='bx bx-cog'></i> Settings</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOP HEADER -->
+        <header class="top-header">
+            <h1 class="page-title">Mark Attendance</h1>
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class='bx bx-bell'></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="profile-menu">
+                    <div class="avatar">R</div>
+                    <div class="profile-info">
+                        <h4>Ravi Kumar</h4>
+                        <p>HOD - CSE Dept</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="content-area">
+
+            <div class="card mb-4">
+                <div class="filters-bar">
+                    <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <select class="form-control">
+                            <option>Data Structures (CS401)</option>
+                            <option>Operating Systems (CS402)</option>
+                            <option>Computer Networks (CS403)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Semester & Section</label>
+                        <select class="form-control">
+                            <option>4th Sem - A</option>
+                            <option>4th Sem - B</option>
+                            <option>6th Sem - A</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Date</label>
+                        <input type="date" class="form-control" value="2026-03-14">
+                    </div>
+                    <div class="form-group" style="flex: 0 0 auto; display: flex; align-items: flex-end;">
+                        <button class="btn btn-primary" style="height: 42px;"><i class='bx bx-filter-alt'></i> Load
+                            Class</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Student List (4th Sem - A)</h3>
+                    <div class="flex align-center gap-2">
+                        <span class="text-muted" style="font-size: 0.875rem;">Mark All Present</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked id="markAllToggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Student Details</th>
+                                <th>USN</th>
+                                <th class="text-right">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Student 1 -->
+                            <tr>
+                                <td><span style="font-weight: 600; color: var(--secondary);">01</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar">AY</div>
+                                        <div class="user-details">
+                                            <strong>Anil Yaragatti</strong>
+                                            <span>CSE Dept</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="text-muted"
+                                        style="font-size: 0.875rem; font-family: monospace;">2CE23CS001</span></td>
+                                <td class="text-right">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked class="student-toggle">
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+
+                            <!-- Student 2 -->
+                            <tr>
+                                <td><span style="font-weight: 600; color: var(--secondary);">02</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar">RK</div>
+                                        <div class="user-details">
+                                            <strong>Rahul Kumar</strong>
+                                            <span>CSE Dept</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="text-muted"
+                                        style="font-size: 0.875rem; font-family: monospace;">2CE23CS002</span></td>
+                                <td class="text-right">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked class="student-toggle">
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+
+                            <!-- Student 3 -->
+                            <tr>
+                                <td><span style="font-weight: 600; color: var(--secondary);">03</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar">AS</div>
+                                        <div class="user-details">
+                                            <strong>Ajay Sharma</strong>
+                                            <span>CSE Dept</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="text-muted"
+                                        style="font-size: 0.875rem; font-family: monospace;">2CE23CS003</span></td>
+                                <td class="text-right">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" class="student-toggle">
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+
+                            <!-- Student 4 -->
+                            <tr>
+                                <td><span style="font-weight: 600; color: var(--secondary);">04</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar">SR</div>
+                                        <div class="user-details">
+                                            <strong>Sandeep R</strong>
+                                            <span>CSE Dept</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="text-muted"
+                                        style="font-size: 0.875rem; font-family: monospace;">2CE23CS004</span></td>
+                                <td class="text-right">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked class="student-toggle">
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+
+                            <!-- Student 5 -->
+                            <tr>
+                                <td><span style="font-weight: 600; color: var(--secondary);">05</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar">VP</div>
+                                        <div class="user-details">
+                                            <strong>Varun Patel</strong>
+                                            <span>CSE Dept</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="text-muted"
+                                        style="font-size: 0.875rem; font-family: monospace;">2CE23CS005</span></td>
+                                <td class="text-right">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked class="student-toggle">
+                                        <span class="slider"></span>
+                                    </label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 flex justify-between align-center"
+                    style="padding-top: 1.5rem; border-top: 1px solid var(--border);">
+                    <div class="text-muted" style="font-size: 0.875rem;">
+                        <strong>4</strong> Present, <strong>1</strong> Absent
+                    </div>
+                    <button class="btn btn-primary" id="submitAttendanceBtn"
+                        style="padding: 0.75rem 2rem; font-size: 1rem;">
+                        <i class='bx bx-save'></i> Submit Attendance
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+    <script>
+        // Simple "Mark All" functionality
+        document.getElementById('markAllToggle').addEventListener('change', function () {
+            const isChecked = this.checked;
+            document.querySelectorAll('.student-toggle').forEach(toggle => {
+                toggle.checked = isChecked;
+            });
+        });
+    </script>
+</body>
+
+</html>

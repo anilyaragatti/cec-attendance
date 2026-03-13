@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Lookup - CEC Attendance</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class='bx bxs-school'></i> CEC Auth</h2>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-item"><i class='bx bxs-dashboard'></i> Dashboard</a>
+            <a href="mark-attendance.html" class="nav-item"><i class='bx bxs-edit'></i> Mark Attendance</a>
+            <a href="absentees.html" class="nav-item"><i class='bx bx-user-x'></i> Absentees</a>
+            <a href="below-75.html" class="nav-item"><i class='bx bx-error-circle'></i> Below 75%</a>
+            <a href="student-lookup.html" class="nav-item active"><i class='bx bx-search-alt'></i> Student Lookup</a>
+            <a href="#" class="nav-item" style="margin-top: auto;"><i class='bx bx-cog'></i> Settings</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOP HEADER -->
+        <header class="top-header">
+            <h1 class="page-title">Student Profile Lookup</h1>
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class='bx bx-bell'></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <div class="profile-menu">
+                    <div class="avatar">R</div>
+                    <div class="profile-info">
+                        <h4>Ravi Kumar</h4>
+                        <p>HOD - CSE Dept</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="content-area">
+
+            <div class="card mb-4" style="background-color: var(--primary); color: white;">
+                <div class="search-wrapper w-100" style="width: 100% !important;">
+                    <i class='bx bx-search' style="color: var(--primary);"></i>
+                    <input type="text" class="form-control"
+                        placeholder="Search by Roll No, Name or USN (e.g., 2CE23CS001)"
+                        style="font-size: 1.1rem; padding: 1rem 1rem 1rem 3rem; border-radius: var(--radius-lg); border: none; box-shadow: var(--shadow-md);">
+                </div>
+            </div>
+
+            <!-- PROFILE VIEW -->
+            <div class="dashboard-grid">
+
+                <!-- Left: Profile Summary -->
+                <div class="card">
+                    <div class="profile-header">
+                        <div class="profile-avatar-large">AY</div>
+                        <div class="profile-title">
+                            <h2>Anil Yaragatti</h2>
+                            <p>USN: 2CE23CS001 • Roll No: 01</p>
+                            <div class="mt-4 flex gap-2">
+                                <span class="badge"
+                                    style="background-color: var(--primary-light); color: var(--primary);">4th
+                                    Sem</span>
+                                <span class="badge"
+                                    style="background-color: var(--primary-light); color: var(--primary);">Section
+                                    A</span>
+                                <span class="badge"
+                                    style="background-color: var(--primary-light); color: var(--primary);">CSE</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <div class="flex justify-between" style="margin-bottom: 0.5rem;">
+                            <span style="font-weight: 600; font-size: 1.1rem;">Overall Attendance</span>
+                            <span style="font-weight: 700; font-size: 1.1rem; color: var(--success);">88.5%</span>
+                        </div>
+                        <div class="progress-container" style="height: 12px;">
+                            <div class="progress-bar success" style="width: 88.5%;"></div>
+                        </div>
+                        <p class="text-muted mt-4" style="font-size: 0.875rem;">Total Classes: 140 | Attended: 124</p>
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+                        <h3 style="font-size: 1rem; margin-bottom: 1rem;">Contact Information</h3>
+                        <p class="text-muted mb-4" style="font-size: 0.875rem;"><i class='bx bx-phone'></i> Student: +91
+                            9876543210</p>
+                        <p class="text-muted" style="font-size: 0.875rem;"><i class='bx bx-phone-call'></i> Parent: +91
+                            9876543211</p>
+                    </div>
+                </div>
+
+                <!-- Right: Subject Breakdown -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Subject-wise Breakdown</h3>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <!-- Subject 1 -->
+                        <div>
+                            <div class="flex justify-between" style="font-size: 0.875rem; margin-bottom: 0.25rem;">
+                                <strong>Data Structures (CS401)</strong>
+                                <strong style="color: var(--success);">92%</strong>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar success" style="width: 92%;"></div>
+                            </div>
+                            <span class="text-muted" style="font-size: 0.75rem;">23/25 Classes</span>
+                        </div>
+
+                        <!-- Subject 2 -->
+                        <div>
+                            <div class="flex justify-between" style="font-size: 0.875rem; margin-bottom: 0.25rem;">
+                                <strong>Operating Systems (CS402)</strong>
+                                <strong style="color: var(--warning);">74%</strong>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar warning" style="width: 74%;"></div>
+                            </div>
+                            <span class="text-muted" style="font-size: 0.75rem;">19/26 Classes</span>
+                        </div>
+
+                        <!-- Subject 3 -->
+                        <div>
+                            <div class="flex justify-between" style="font-size: 0.875rem; margin-bottom: 0.25rem;">
+                                <strong>Computer Networks (CS403)</strong>
+                                <strong style="color: var(--success);">85%</strong>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar success" style="width: 85%;"></div>
+                            </div>
+                            <span class="text-muted" style="font-size: 0.75rem;">24/28 Classes</span>
+                        </div>
+
+                        <!-- Subject 4 -->
+                        <div>
+                            <div class="flex justify-between" style="font-size: 0.875rem; margin-bottom: 0.25rem;">
+                                <strong>Software Eng. (CS404)</strong>
+                                <strong style="color: var(--success);">100%</strong>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar success" style="width: 100%;"></div>
+                            </div>
+                            <span class="text-muted" style="font-size: 0.75rem;">20/20 Classes</span>
+                        </div>
+
+                        <!-- Subject 5 -->
+                        <div>
+                            <div class="flex justify-between" style="font-size: 0.875rem; margin-bottom: 0.25rem;">
+                                <strong>Maths IV (MA401)</strong>
+                                <strong style="color: var(--success);">90%</strong>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar success" style="width: 90%;"></div>
+                            </div>
+                            <span class="text-muted" style="font-size: 0.75rem;">38/42 Classes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent History -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h3>Recent Attendance Logs</h3>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Subject</th>
+                                <th>Teacher</th>
+                                <th class="text-right">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>14 Mar, 2026</td>
+                                <td>Data Structures</td>
+                                <td>Ravi Kumar</td>
+                                <td class="text-right"><span class="badge danger">Absent</span></td>
+                            </tr>
+                            <tr>
+                                <td>13 Mar, 2026</td>
+                                <td>Operating Systems</td>
+                                <td>Meena Sharma</td>
+                                <td class="text-right"><span class="badge success">Present</span></td>
+                            </tr>
+                            <tr>
+                                <td>12 Mar, 2026</td>
+                                <td>Maths IV</td>
+                                <td>N. Gupta</td>
+                                <td class="text-right"><span class="badge success">Present</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
